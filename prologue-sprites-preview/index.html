@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixel Realms — Prologue Enemy Sprite Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #0f141e; color: #f1f5f9; font-family: system-ui, sans-serif; }
+    header { max-width: 1120px; margin: 0 auto 20px; padding: 16px 20px; background: #182030; border-top: 3px solid #38bdf8; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; }
+    p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+    .controls { display: flex; gap: 8px; }
+    button { background: #26334a; color: #e2e8f0; border: 1px solid #3b4f70; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: #182030; border-top: 3px solid #64748b; border-radius: 6px; overflow: hidden; }
+    .stage { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; background: linear-gradient(#0d121c 0 78%, #1e2738 78% 100%); transition: background 0.15s; }
+    body.bg-light .stage { background: linear-gradient(#f4f1e6 0 78%, #d7d0bc 78% 100%); }
+    body.bg-grass .stage { background: linear-gradient(#74a85d 0 78%, #527e42 78% 100%); }
+    .sprite { image-rendering: pixelated; height: 150px; width: auto; filter: drop-shadow(0 6px 0 rgba(0,0,0,0.4)); }
+    body.scale-game .sprite { height: 64px; }
+    body.scale-1x .sprite { height: auto; transform: scale(1); }
+    .meta { padding: 12px 14px; }
+    .title { font-weight: 700; font-size: 15px; }
+    .sub { font-size: 12px; margin-top: 2px; font-weight: 600; }
+    .stages { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .links { margin-top: 8px; display: flex; gap: 8px; }
+    .links a { font-size: 11px; color: #7dd3fc; text-decoration: none; border: 1px solid #2b4566; padding: 2px 7px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Prologue Enemy Sprites — Exact Pixel Preview</h1>
+      <p>Standalone preview files only · Zero game code modified</p>
+    </div>
+    <div class="controls">
+      <button class="active" onclick="setBg('', this)">Dark Arena</button>
+      <button onclick="setBg('bg-grass', this)">Grass</button>
+      <button onclick="setBg('bg-light', this)">Light BG</button>
+      <button class="active" onclick="setScale('', this)">Zoom</button>
+      <button onclick="setScale('scale-game', this)">In-Game</button>
+    </div>
+  </header>
+  <main class="grid">
+    <div class="card" style="border-top-color:#4ADE80">
+      <div class="stage">
+        <img class="sprite" src="png_8x/blight_creep_thrall.png" alt="Blight-Creep Thrall" />
+      </div>
+      <div class="meta">
+        <div class="title">Blight-Creep Thrall</div>
+        <div class="sub" style="color:#4ADE80">Regular · Blight · 24×24px</div>
+        <div class="stages">Prologue I & III</div>
+        <div class="links">
+          <a href="svg/blight_creep_thrall.svg" target="_blank">SVG</a>
+          <a href="png_1x/blight_creep_thrall.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/blight_creep_thrall.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#A3E635">
+      <div class="stage">
+        <img class="sprite" src="png_8x/rotten_pikebearer.png" alt="Rotten Pikebearer" />
+      </div>
+      <div class="meta">
+        <div class="title">Rotten Pikebearer</div>
+        <div class="sub" style="color:#A3E635">Elite · Blight · 24×24px</div>
+        <div class="stages">Prologue I & III</div>
+        <div class="links">
+          <a href="svg/rotten_pikebearer.svg" target="_blank">SVG</a>
+          <a href="png_1x/rotten_pikebearer.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/rotten_pikebearer.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#94A3B8">
+      <div class="stage">
+        <img class="sprite" src="png_8x/black_sail_corsair.png" alt="Black-Sail Corsair" />
+      </div>
+      <div class="meta">
+        <div class="title">Black-Sail Corsair</div>
+        <div class="sub" style="color:#94A3B8">Regular · Shadow · 24×23px</div>
+        <div class="stages">Prologue II & V</div>
+        <div class="links">
+          <a href="svg/black_sail_corsair.svg" target="_blank">SVG</a>
+          <a href="png_1x/black_sail_corsair.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/black_sail_corsair.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#C084FC">
+      <div class="stage">
+        <img class="sprite" src="png_8x/bazaar_shade_cut.png" alt="Bazaar Shade-Cut" />
+      </div>
+      <div class="meta">
+        <div class="title">Bazaar Shade-Cut</div>
+        <div class="sub" style="color:#C084FC">Elite · Shadow · 24×23px</div>
+        <div class="stages">Prologue II</div>
+        <div class="links">
+          <a href="svg/bazaar_shade_cut.svg" target="_blank">SVG</a>
+          <a href="png_1x/bazaar_shade_cut.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/bazaar_shade_cut.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#38BDF8">
+      <div class="stage">
+        <img class="sprite" src="png_8x/aqueduct_scout.png" alt="Aqueduct Scout" />
+      </div>
+      <div class="meta">
+        <div class="title">Aqueduct Scout</div>
+        <div class="sub" style="color:#38BDF8">Regular · Shadow · 24×20px</div>
+        <div class="stages">Prologue IV</div>
+        <div class="links">
+          <a href="svg/aqueduct_scout.svg" target="_blank">SVG</a>
+          <a href="png_1x/aqueduct_scout.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/aqueduct_scout.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#FB923C">
+      <div class="stage">
+        <img class="sprite" src="png_8x/iron_prow_enforcer.png" alt="Iron-Prow Enforcer" />
+      </div>
+      <div class="meta">
+        <div class="title">Iron-Prow Enforcer</div>
+        <div class="sub" style="color:#FB923C">Elite · Ash · 26×23px</div>
+        <div class="stages">Prologue IV & V</div>
+        <div class="links">
+          <a href="svg/iron_prow_enforcer.svg" target="_blank">SVG</a>
+          <a href="png_1x/iron_prow_enforcer.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/iron_prow_enforcer.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#F59E0B">
+      <div class="stage">
+        <img class="sprite" src="png_8x/gutter_mire_captain.png" alt="Gutter-Mire Captain" />
+      </div>
+      <div class="meta">
+        <div class="title">Gutter-Mire Captain</div>
+        <div class="sub" style="color:#F59E0B">Mini-Boss · Blight · 30×24px</div>
+        <div class="stages">Prologue I, III, IV & V</div>
+        <div class="links">
+          <a href="svg/gutter_mire_captain.svg" target="_blank">SVG</a>
+          <a href="png_1x/gutter_mire_captain.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/gutter_mire_captain.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#2DD4BF">
+      <div class="stage">
+        <img class="sprite" src="png_8x/razorfin_raider.png" alt="Razorfin Raider" />
+      </div>
+      <div class="meta">
+        <div class="title">Razorfin Raider</div>
+        <div class="sub" style="color:#2DD4BF">Mini-Boss · Blight · 30×24px</div>
+        <div class="stages">Prologue II</div>
+        <div class="links">
+          <a href="svg/razorfin_raider.svg" target="_blank">SVG</a>
+          <a href="png_1x/razorfin_raider.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/razorfin_raider.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color:#38BDF8">
+      <div class="stage">
+        <img class="sprite" src="png_8x/the_siegebreaker.png" alt="The Siegebreaker" />
+      </div>
+      <div class="meta">
+        <div class="title">The Siegebreaker</div>
+        <div class="sub" style="color:#38BDF8">Final Boss · Ash · 35×31px</div>
+        <div class="stages">Prologue V (Stg 17)</div>
+        <div class="links">
+          <a href="svg/the_siegebreaker.svg" target="_blank">SVG</a>
+          <a href="png_1x/the_siegebreaker.png" target="_blank">PNG 1×</a>
+          <a href="png_8x/the_siegebreaker.png" target="_blank">PNG 8×</a>
+        </div>
+      </div>
+    </div></main>
+  <script>
+    function setBg(cls, btn) {
+      document.body.classList.remove('bg-grass','bg-light');
+      if (cls) document.body.classList.add(cls);
+      btn.parentElement.querySelectorAll('button').forEach((b,i)=>{ if(i<3) b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+    function setScale(cls, btn) {
+      document.body.classList.remove('scale-game');
+      if (cls) document.body.classList.add(cls);
+      btn.parentElement.querySelectorAll('button').forEach((b,i)=>{ if(i>=3) b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

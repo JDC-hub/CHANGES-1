@@ -1,0 +1,1394 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Ithaca';
+  src: url('/fonts/Ithaca.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: 'Pixelated Elegance';
+  src: url('/fonts/PixelatedElegance.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 94%;
+}
+
+@font-face {
+  font-family: 'Raster Forge';
+  src: url('/fonts/RasterForge.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 96%;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Raster Forge', 'Pixelated Elegance', 'Ithaca', 'Pixelify Sans', sans-serif;
+    --font-subhead: 'Pixelated Elegance', 'Ithaca', 'Pixelify Sans', sans-serif;
+    --font-sans: 'Ithaca', 'Pixelated Elegance', 'Pixelify Sans', sans-serif;
+    --font-mono: 'Ithaca', 'Pixelated Elegance', 'Pixelify Sans', monospace;
+    --font-arcade: 'Raster Forge', 'Pixelated Elegance', 'Ithaca', 'Pixelify Sans', sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    font-synthesis: none;
+    font-synthesis-weight: none;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    background-color: #131720;
+    color: #EEF2F7;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Auto-adaptive viewport & device scaling */
+  html[data-device="compact-mobile"] {
+    font-size: 12px;
+  }
+  html[data-device="mobile"] {
+    font-size: 13px;
+  }
+  html[data-device="tablet"] {
+    font-size: 13.5px;
+  }
+  html[data-device="desktop"] {
+    font-size: 14px;
+  }
+  html[data-ui-density="compact"] {
+    font-size: 12px;
+  }
+  html[data-ui-density="standard"][data-device="mobile"],
+  html[data-ui-density="standard"][data-device="compact-mobile"] {
+    font-size: 13px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  h3, h4, .font-pixel {
+    font-family: var(--font-subhead);
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    font-synthesis-weight: none;
+  }
+
+  h1, h2, h1.font-pixel, h2.font-pixel, .font-display, .font-logo {
+    font-family: var(--font-display);
+    letter-spacing: 0.025em;
+    line-height: 1.3;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    font-synthesis-weight: none;
+  }
+
+  .font-arcade {
+    font-family: var(--font-arcade);
+    letter-spacing: 0.03em;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    font-synthesis-weight: none;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0.02em;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    font-synthesis-weight: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-panel {
+  box-shadow: 0 4px 0 #0A0D12, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pixel-btn {
+  box-shadow: 0 3px 0 #0A0D12;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0A0D12;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes bobPet {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-24px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.95);
+  }
+}
+
+@keyframes slashArc {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, -6px) scale(0.75);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(2px, 2px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 4px) scale(1.15);
+  }
+}
+
+@keyframes saoSlashSweep {
+  0% {
+    opacity: 0;
+    transform: translate(-8px, -8px) scale(0.8);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(3px, 3px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, 6px) scale(1.18);
+  }
+}
+
+@keyframes saoRuneBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) scaleX(-1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) scaleX(-1);
+  }
+}
+
+@keyframes saoBeamShoot {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.25) scaleY(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1.1);
+  }
+  75% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.04) scaleY(0.25);
+  }
+}
+
+@keyframes saoSparkBurst {
+  0% {
+    opacity: 1;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) rotate(90deg);
+  }
+}
+
+@keyframes arenaHitShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  40% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  80% {
+    transform: translate3d(2px, 1px, 0);
+  }
+}
+
+@keyframes arenaUltShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-5px, 3px, 0);
+  }
+  30% {
+    transform: translate3d(5px, -3px, 0);
+  }
+  45% {
+    transform: translate3d(-4px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(4px, 3px, 0);
+  }
+  75% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+}
+
+@keyframes skillCalloutPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.05);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
+@keyframes ultCutInBanner {
+  0% {
+    opacity: 0;
+    transform: translateX(-18%) skewX(-8deg) scaleY(0.7);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-8deg) scaleY(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-8deg) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(16%) skewX(-8deg) scaleY(0.8);
+  }
+}
+
+@keyframes speedLineSlide {
+  0% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(25%);
+  }
+}
+
+.pixel-dmg-text {
+  font-family: var(--font-arcade);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.03em;
+  font-synthesis: none;
+  font-synthesis-weight: none;
+  text-shadow:
+    -1px 0 #0B0E14,
+    1px 0 #0B0E14,
+    0 2px #0B0E14;
+}
+
+.animate-float-slow {
+  animation: floatSlow 2.6s steps(4, end) infinite;
+}
+
+.animate-breathe {
+  animation: breathe 1.8s steps(2, end) infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-bob-pet {
+  animation: bobPet 1.4s steps(2, end) infinite;
+}
+
+.animate-damage-pop {
+  animation: floatDamage 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slash {
+  animation: slashArc 0.36s steps(4, end) forwards;
+}
+
+@keyframes pixelCageSnap {
+  0% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pixelMeteorDrop {
+  0% {
+    opacity: 0;
+    transform: translate(-22px, -28px) scale(0.85);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(2px, 2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 4px) scale(1.12);
+  }
+}
+
+@keyframes pixelEruptRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scaleY(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-2px) scaleY(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.85);
+  }
+}
+
+@keyframes pixelVortexSpin {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  33% {
+    opacity: 1;
+    transform: scale(1.05) scaleX(-1);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.1) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) scaleX(-1);
+  }
+}
+
+.animate-pixel-cage {
+  animation: pixelCageSnap 0.56s steps(5, end) forwards;
+}
+
+.animate-pixel-meteor {
+  animation: pixelMeteorDrop 0.54s steps(5, end) forwards;
+}
+
+.animate-pixel-erupt {
+  animation: pixelEruptRise 0.52s steps(5, end) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-pixel-vortex {
+  animation: pixelVortexSpin 0.54s steps(4, end) forwards;
+}
+
+.animate-sao-slash {
+  animation: saoSlashSweep 0.44s steps(4, end) forwards;
+}
+
+.animate-sao-rune {
+  animation: saoRuneBurst 0.56s steps(4, end) forwards;
+}
+
+.animate-sao-beam {
+  animation: saoBeamShoot 0.45s steps(4, end) forwards;
+  transform-origin: left center;
+}
+
+.animate-sao-spark {
+  animation: saoSparkBurst 0.42s steps(4, end) forwards;
+}
+
+.animate-arena-shake {
+  animation: arenaHitShake 0.24s steps(4, end);
+}
+
+.animate-arena-mega-shake {
+  animation: arenaUltShake 0.42s steps(6, end);
+}
+
+.animate-skill-callout {
+  animation: skillCalloutPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ult-cutin {
+  animation: ultCutInBanner 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-speed-lines {
+  animation: speedLineSlide 0.5s linear infinite;
+}
+
+/* Subtle twilight pixel-dither texture */
+.bg-halftone-dark {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #131720;
+}
+::-webkit-scrollbar-thumb {
+  background: #333B4F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #47526E;
+}
+
+@keyframes act2FlashBurst {
+  0% {
+    opacity: 0.95;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes act2PanelReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-act2-flash {
+  animation: act2FlashBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-act2-reveal {
+  animation: act2PanelReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-breathe,
+  .animate-bob-pet,
+  .animate-damage-pop,
+  .animate-slash,
+  .animate-sao-slash,
+  .animate-sao-rune,
+  .animate-sao-beam,
+  .animate-sao-spark,
+  .animate-arena-shake,
+  .animate-arena-mega-shake,
+  .animate-skill-callout,
+  .animate-ult-cutin,
+  .animate-speed-lines,
+  .animate-act2-flash,
+  .animate-act2-reveal {
+    animation: none !important;
+  }
+}
+
+.rarity-rainbow-ring {
+  border-color: transparent;
+  background-image:
+    linear-gradient(#121620, #121620),
+    linear-gradient(120deg, #f43f5e, #f97316, #eab308, #22c55e, #38bdf8, #a855f7, #f43f5e);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.rarity-rainbow-text {
+  background: linear-gradient(90deg, #fda4af, #fdba74, #fde047, #86efac, #7dd3fc, #d8b4fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Auto-adaptive mobile/tablet safe-area padding (zero effect on Desktop >= 1024px) */
+@media (max-width: 1023px) {
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+html[data-device="compact-mobile"] .pixel-panel,
+html[data-device="mobile"] .pixel-panel {
+  border-radius: 0.75rem;
+}
+
+/* ===== Material Realms Pixel Gathering Animations ===== */
+@keyframes pixelAxeSwing {
+  0% {
+    transform: rotate(18deg) translate(0px, 0px);
+  }
+  26% {
+    transform: rotate(62deg) translate(10px, -14px);
+  }
+  58% {
+    transform: rotate(-76deg) translate(-34px, 16px) scale(1.06);
+  }
+  72% {
+    transform: rotate(-68deg) translate(-28px, 14px);
+  }
+  100% {
+    transform: rotate(18deg) translate(0px, 0px);
+  }
+}
+
+@keyframes pixelPickSwing {
+  0% {
+    transform: rotate(16deg) translate(0px, 0px);
+  }
+  28% {
+    transform: rotate(68deg) translate(12px, -16px);
+  }
+  56% {
+    transform: rotate(-84deg) translate(-32px, 22px) scale(1.08);
+  }
+  74% {
+    transform: rotate(-74deg) translate(-26px, 18px);
+  }
+  100% {
+    transform: rotate(16deg) translate(0px, 0px);
+  }
+}
+
+@keyframes pixelNodeHit {
+  0% {
+    transform: translate(0px, 0px);
+    filter: brightness(1);
+  }
+  25% {
+    transform: translate(-5px, 0px);
+    filter: brightness(1.85);
+  }
+  50% {
+    transform: translate(5px, -2px);
+    filter: brightness(1.3);
+  }
+  75% {
+    transform: translate(-3px, 1px);
+    filter: brightness(1);
+  }
+  100% {
+    transform: translate(0px, 0px);
+    filter: brightness(1);
+  }
+}
+
+@keyframes pixelTreeFell {
+  0% {
+    transform: rotate(0deg) translate(0px, 0px);
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+  30% {
+    transform: rotate(-18deg) translate(-6px, 2px);
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+  75% {
+    transform: rotate(-82deg) translate(-28px, 18px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(-92deg) translate(-36px, 24px);
+    opacity: 0;
+  }
+}
+
+@keyframes pixelRockShatter {
+  0% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 1;
+    filter: brightness(2);
+  }
+  30% {
+    transform: scale(1.12, 0.88) translate(0px, 4px);
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+  70% {
+    transform: scale(0.75, 0.55) translate(0px, 14px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.35, 0.2) translate(0px, 22px);
+    opacity: 0;
+  }
+}
+
+@keyframes pixelNodeSpawn {
+  0% {
+    transform: scale(0.35, 0.15) translateY(24px);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.08, 1.08) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1) translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes pixelImpactSpark {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pixelFloatUp {
+  0% {
+    transform: translate(-50%, 4px);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -6px);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -28px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -38px);
+    opacity: 0;
+  }
+}
+
+.animate-pixel-axe-swing {
+  animation: pixelAxeSwing 0.34s steps(6, end) forwards;
+  transform-origin: bottom right;
+}
+
+.animate-pixel-pick-swing {
+  animation: pixelPickSwing 0.34s steps(6, end) forwards;
+  transform-origin: bottom right;
+}
+
+.animate-pixel-node-hit {
+  animation: pixelNodeHit 0.26s steps(4, end) forwards;
+}
+
+.animate-pixel-tree-fell {
+  animation: pixelTreeFell 0.52s steps(6, end) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-pixel-rock-shatter {
+  animation: pixelRockShatter 0.48s steps(6, end) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-pixel-node-spawn {
+  animation: pixelNodeSpawn 0.32s steps(4, end) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-pixel-impact {
+  animation: pixelImpactSpark 0.26s steps(3, end) forwards;
+}
+
+.animate-pixel-float {
+  animation: pixelFloatUp 1.05s steps(8, end) forwards;
+}
+
+@keyframes pixelToolIdleBob {
+  0%, 100% {
+    transform: rotate(18deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(22deg) translateY(-5px);
+  }
+}
+
+.animate-pixel-tool-idle {
+  animation: pixelToolIdleBob 1.5s steps(2, end) infinite;
+  transform-origin: bottom right;
+}
+
+/* ===== Relic Capsule Machine (Gachapon) Pixel Animations ===== */
+@keyframes gachaMachineRattle {
+  0%, 100% { transform: translate(0px, 0px); }
+  20% { transform: translate(-3px, -1px); }
+  40% { transform: translate(3px, 1px); }
+  60% { transform: translate(-2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes gachaCrankSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes gachaBallTumble {
+  0%, 100% { transform: translate(0px, 0px); }
+  25% { transform: translate(-2px, -4px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-1px, 2px); }
+}
+
+@keyframes gachaCapsuleDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-76px) scale(0.5);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.12, 0.88);
+  }
+  65% {
+    transform: translateY(-16px) scale(0.95, 1.06);
+  }
+  84% {
+    transform: translateY(2px) scale(1.04, 0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+@keyframes gachaCapsuleShake {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  15% { transform: translate(-5px, -2px) rotate(-10deg); }
+  30% { transform: translate(5px, -1px) rotate(10deg); }
+  45% { transform: translate(-6px, 1px) rotate(-13deg); }
+  60% { transform: translate(6px, -2px) rotate(13deg); }
+  75% { transform: translate(-4px, 0px) rotate(-8deg); }
+  90% { transform: translate(3px, -1px) rotate(5deg); }
+}
+
+@keyframes gachaLidPopUp {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(-28px) rotate(-14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-64px) rotate(-26deg) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes gachaBaseDropDown {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(10px) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(34px) rotate(12deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes gachaBurstFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes gachaBulbBlink {
+  0%, 49% { opacity: 1; filter: brightness(1.3); }
+  50%, 100% { opacity: 0.4; filter: brightness(0.7); }
+}
+
+@keyframes gachaCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-gacha-rattle {
+  animation: gachaMachineRattle 0.16s steps(2, end) infinite;
+}
+
+.animate-gacha-crank {
+  animation: gachaCrankSpin 0.48s steps(8, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-gacha-tumble {
+  animation: gachaBallTumble 0.24s steps(4, end) infinite;
+}
+
+.animate-gacha-drop {
+  animation: gachaCapsuleDrop 0.62s steps(10, end) forwards;
+}
+
+.animate-gacha-shake {
+  animation: gachaCapsuleShake 0.46s steps(6, end) infinite;
+}
+
+.animate-gacha-lid-pop {
+  animation: gachaLidPopUp 0.56s steps(8, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-gacha-base-drop {
+  animation: gachaBaseDropDown 0.56s steps(8, end) forwards;
+  transform-origin: center top;
+}
+
+.animate-gacha-burst {
+  animation: gachaBurstFlash 0.56s steps(6, end) forwards;
+}
+
+.animate-gacha-bulb {
+  animation: gachaBulbBlink 0.36s steps(2, end) infinite;
+}
+
+.animate-gacha-card-reveal {
+  animation: gachaCardReveal 0.28s steps(5, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gacha-rattle,
+  .animate-gacha-crank,
+  .animate-gacha-tumble,
+  .animate-gacha-drop,
+  .animate-gacha-shake,
+  .animate-gacha-lid-pop,
+  .animate-gacha-base-drop,
+  .animate-gacha-burst,
+  .animate-gacha-bulb,
+  .animate-gacha-card-reveal,
+  .animate-mystery-lid-open,
+  .animate-enemy-idle-sway,
+  .animate-enemy-idle-march,
+  .animate-enemy-idle-ready,
+  .animate-enemy-idle-prowl,
+  .animate-enemy-idle-boss,
+  .animate-enemy-windup,
+  .animate-enemy-lunge,
+  .animate-enemy-lunge-slash,
+  .animate-enemy-lunge-thrust,
+  .animate-enemy-lunge-spin,
+  .animate-enemy-lunge-heavy,
+  .animate-enemy-hit-recoil,
+  .animate-enemy-hit-flash,
+  .animate-enemy-hit-spark,
+  .animate-enemy-smear-f1,
+  .animate-enemy-smear-f2,
+  .animate-enemy-smear-f3,
+  .animate-enemy-hit-f1,
+  .animate-enemy-hit-f2,
+  .animate-enemy-hit-f3,
+  .animate-enemy-ghost-1,
+  .animate-enemy-ghost-2,
+  .animate-enemy-ghost-3,
+  .animate-enemy-charge-line,
+  .animate-enemy-telegraph,
+  .animate-enemy-glow-pulse,
+  .animate-enemy-flame-flicker,
+  .animate-enemy-shadow-idle,
+  .animate-enemy-shadow-windup,
+  .animate-enemy-shadow-lunge,
+  .animate-enemy-shadow-hit {
+    animation: none !important;
+  }
+}
+
+@keyframes mysteryChestLidOpen {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-5px) rotate(-14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px) rotate(-24deg);
+    opacity: 0.92;
+  }
+}
+
+.animate-mystery-lid-open {
+  animation: mysteryChestLidOpen 0.48s steps(6, end) forwards;
+  transform-origin: left bottom;
+}
+
+/* ===== Prologue Pixel-Art Enemy Animations (Frame-Stepped Smear/Hold/Follow-Through) ===== */
+@keyframes enemyIdleSway {
+  0%, 100% { transform: translate(0px, 0px) scale(1, 1); }
+  25% { transform: translate(-0.4px, -0.8px) scale(0.99, 1.02); }
+  50% { transform: translate(0px, -1.2px) scale(1.01, 1.03); }
+  75% { transform: translate(0.4px, -0.4px) scale(1.02, 0.98); }
+}
+
+@keyframes enemyIdleMarch {
+  0%, 100% { transform: translate(0px, 0px) scale(1, 1); }
+  25% { transform: translate(0px, -0.9px) scale(1, 1.02); }
+  50% { transform: translate(0px, 0px) scale(1.02, 0.97); }
+  75% { transform: translate(0px, -0.9px) scale(1, 1.02); }
+}
+
+@keyframes enemyIdleReady {
+  0%, 100% { transform: translate(0px, 0px) scale(1, 1); }
+  30% { transform: translate(-0.5px, -1px) scale(0.98, 1.03); }
+  60% { transform: translate(0px, 0px) scale(1.03, 0.97); }
+  85% { transform: translate(-0.3px, -0.5px) scale(0.99, 1.01); }
+}
+
+@keyframes enemyIdleProwl {
+  0%, 100% { transform: translate(0px, 0px) scale(1.02, 0.98); }
+  35% { transform: translate(-1px, -0.4px) scale(1.04, 0.96); }
+  65% { transform: translate(-0.4px, -1.2px) scale(0.99, 1.03); }
+}
+
+@keyframes enemyIdleBoss {
+  0%, 100% { transform: translate(0px, 0px) scale(1, 1); }
+  40% { transform: translate(0px, -1.4px) scale(1.02, 1.04); }
+  70% { transform: translate(0px, -0.5px) scale(1.03, 0.98); }
+}
+
+/* Anticipation / Wind-Up: coil back right, crouch low, tension */
+@keyframes enemyWindup {
+  0% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+  40% { transform: translate(2.5px, 0.6px) rotate(5deg) scale(1.06, 0.92); }
+  75% { transform: translate(3.6px, 0.2px) rotate(7deg) scale(1.08, 0.90); }
+  100% { transform: translate(3.2px, -0.3px) rotate(6deg) scale(1.07, 0.91); }
+}
+
+/* Overhead Slash Lunge: Smear -> Impact Hold -> Follow-Through -> Overshoot */
+@keyframes enemyLungeSlash {
+  0% { transform: translate(2px, -0.4px) rotate(5deg) scale(1.06, 0.92); }
+  18% { transform: translate(-6.5px, -1.8px) rotate(-10deg) scale(1.13, 1.06); }
+  34% { transform: translate(-8.5px, 0.2px) rotate(-8deg) scale(1.12, 0.94); }
+  68% { transform: translate(-8px, 0.4px) rotate(-7deg) scale(1.10, 0.95); }
+  84% { transform: translate(0.8px, -0.6px) rotate(2deg) scale(0.98, 1.02); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+}
+
+/* Thrust / Jab-Cross Lunge: Coil -> Extreme Horizontal Stretch -> Snap Recover */
+@keyframes enemyLungeThrust {
+  0% { transform: translate(2.5px, 0.4px) rotate(3deg) scale(0.94, 1.05); }
+  20% { transform: translate(-9px, -0.4px) rotate(-4deg) scale(1.22, 0.90); }
+  36% { transform: translate(-10.5px, 0.2px) rotate(-5deg) scale(1.18, 0.92); }
+  68% { transform: translate(-9.5px, 0.2px) rotate(-4deg) scale(1.14, 0.94); }
+  85% { transform: translate(0.6px, 0px) rotate(1deg) scale(0.99, 1.01); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+}
+
+/* Spin / Twin-Blade Whirl Lunge: Hop -> Wide Spin Lean -> Settle */
+@keyframes enemyLungeSpin {
+  0% { transform: translate(1.5px, -1.5px) rotate(8deg) scale(0.94, 1.08); }
+  20% { transform: translate(-6.5px, -2.5px) rotate(-6deg) scale(1.16, 0.94); }
+  36% { transform: translate(-8px, -0.2px) rotate(-10deg) scale(1.18, 0.92); }
+  68% { transform: translate(-7px, 0.3px) rotate(-6deg) scale(1.10, 0.95); }
+  85% { transform: translate(1px, -0.4px) rotate(2deg) scale(0.98, 1.02); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+}
+
+/* Heavy Slam / Boss Cleave: High Wind-Up Hop -> Crushing Impact Hold -> Heavy Overshoot */
+@keyframes enemyLungeHeavy {
+  0% { transform: translate(3px, -2.8px) rotate(9deg) scale(1.06, 1.08); }
+  22% { transform: translate(-7px, -2.2px) rotate(-6deg) scale(1.14, 1.08); }
+  34% { transform: translate(-9px, 1.2px) rotate(-10deg) scale(1.18, 0.86); }
+  66% { transform: translate(-8.5px, 1.0px) rotate(-9deg) scale(1.16, 0.88); }
+  82% { transform: translate(-2px, -0.8px) rotate(2deg) scale(0.98, 1.03); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+}
+
+/* Hit Reaction (3 frames): Snap back + head whip -> Staggered lean -> Recover overshoot */
+@keyframes enemyHitRecoil {
+  0% { transform: translate(4.8px, -1px) rotate(10deg) scale(0.90, 1.10); }
+  30% { transform: translate(3.8px, 0.6px) rotate(7deg) scale(1.08, 0.91); }
+  66% { transform: translate(1.8px, -0.4px) rotate(3deg) scale(0.97, 1.03); }
+  84% { transform: translate(-0.7px, 0px) rotate(-2deg) scale(1.01, 0.99); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+}
+
+/* Crisp frame-stepped visibility gates (steps(1, end)) for 3-frame attack VFX */
+@keyframes enemyFrame1 {
+  0% { opacity: 1; }
+  33% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes enemyFrame2 {
+  0% { opacity: 0; }
+  33% { opacity: 1; }
+  70% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes enemyFrame3 {
+  0% { opacity: 0; }
+  70% { opacity: 1; }
+  98% { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+/* Staggered multi-tone afterimage ghosts (like classic smear trails) */
+@keyframes enemyGhost1 {
+  0% { transform: translate(8px, -0.4px); opacity: 0.24; }
+  33% { transform: translate(5px, -0.2px); opacity: 0.14; }
+  70% { transform: translate(2px, 0px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes enemyGhost2 {
+  0% { transform: translate(4.5px, -0.8px); opacity: 0.34; }
+  33% { transform: translate(1.5px, -0.4px); opacity: 0.22; }
+  70% { transform: translate(-1px, 0px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes enemyGhost3 {
+  0% { transform: translate(-1px, -1.2px); opacity: 0.44; }
+  33% { transform: translate(-4px, -0.4px); opacity: 0.26; }
+  70% { transform: translate(-6px, 0px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes enemyChargeLine {
+  0% { transform: scale(1.6); opacity: 0; }
+  45% { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(0.45); opacity: 0; }
+}
+
+@keyframes enemyTelegraph {
+  0% { transform: scale(0.45); opacity: 0; }
+  40% { transform: scale(1.3); opacity: 1; }
+  75% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0.35; }
+}
+
+@keyframes enemyGlowPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.56; }
+}
+
+@keyframes enemyFlameFlicker {
+  0%, 100% { transform: translateY(0px); opacity: 1; }
+  33% { transform: translateY(-0.9px); opacity: 0.88; }
+  66% { transform: translateY(0.4px); opacity: 0.96; }
+}
+
+@keyframes enemyShadowIdle {
+  0%, 100% { transform: translateX(0px) scaleX(1); opacity: 0.38; }
+  50% { transform: translateX(0px) scaleX(0.92); opacity: 0.28; }
+}
+
+@keyframes enemyShadowWindup {
+  0% { transform: translateX(0px) scaleX(1); opacity: 0.38; }
+  100% { transform: translateX(3.5px) scaleX(1.12); opacity: 0.46; }
+}
+
+@keyframes enemyShadowLunge {
+  0% { transform: translateX(2px) scaleX(1.05); opacity: 0.42; }
+  20% { transform: translateX(-6.5px) scaleX(0.84); opacity: 0.28; }
+  36% { transform: translateX(-8.5px) scaleX(1.18); opacity: 0.44; }
+  68% { transform: translateX(-8px) scaleX(1.14); opacity: 0.42; }
+  100% { transform: translateX(0px) scaleX(1); opacity: 0.38; }
+}
+
+@keyframes enemyShadowHit {
+  0% { transform: translateX(4.8px) scaleX(0.88); opacity: 0.28; }
+  30% { transform: translateX(3.8px) scaleX(1.1); opacity: 0.4; }
+  100% { transform: translateX(0px) scaleX(1); opacity: 0.38; }
+}
+
+.animate-enemy-idle-sway {
+  animation: enemyIdleSway 2.4s steps(4, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-idle-march {
+  animation: enemyIdleMarch 1.8s steps(4, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-idle-ready {
+  animation: enemyIdleReady 1.35s steps(4, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-idle-prowl {
+  animation: enemyIdleProwl 2s steps(4, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-idle-boss {
+  animation: enemyIdleBoss 2.8s steps(4, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-windup {
+  animation: enemyWindup 0.32s steps(4, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-lunge {
+  animation: enemyLungeSlash 0.26s steps(6, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-lunge-slash {
+  animation: enemyLungeSlash 0.26s steps(6, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-lunge-thrust {
+  animation: enemyLungeThrust 0.26s steps(6, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-lunge-spin {
+  animation: enemyLungeSpin 0.26s steps(6, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-lunge-heavy {
+  animation: enemyLungeHeavy 0.28s steps(6, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-hit-recoil {
+  animation: enemyHitRecoil 0.25s steps(4, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-smear-f1 {
+  animation: enemyFrame1 0.26s steps(1, end) forwards;
+}
+
+.animate-enemy-smear-f2 {
+  animation: enemyFrame2 0.26s steps(1, end) forwards;
+}
+
+.animate-enemy-smear-f3 {
+  animation: enemyFrame3 0.26s steps(1, end) forwards;
+}
+
+.animate-enemy-hit-f1 {
+  animation: enemyFrame1 0.24s steps(1, end) forwards;
+}
+
+.animate-enemy-hit-f2 {
+  animation: enemyFrame2 0.24s steps(1, end) forwards;
+}
+
+.animate-enemy-hit-f3 {
+  animation: enemyFrame3 0.24s steps(1, end) forwards;
+}
+
+.animate-enemy-ghost-1 {
+  animation: enemyGhost1 0.24s steps(3, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-ghost-2 {
+  animation: enemyGhost2 0.24s steps(3, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-ghost-3 {
+  animation: enemyGhost3 0.24s steps(3, end) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-enemy-charge-line {
+  animation: enemyChargeLine 0.34s steps(3, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-enemy-telegraph {
+  animation: enemyTelegraph 0.3s steps(3, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-enemy-glow-pulse {
+  animation: enemyGlowPulse 1.4s steps(2, end) infinite;
+}
+
+.animate-enemy-flame-flicker {
+  animation: enemyFlameFlicker 0.55s steps(3, end) infinite;
+}
+
+.animate-enemy-shadow-idle {
+  animation: enemyShadowIdle 2.2s steps(4, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-enemy-shadow-windup {
+  animation: enemyShadowWindup 0.32s steps(3, end) forwards;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-enemy-shadow-lunge {
+  animation: enemyShadowLunge 0.26s steps(5, end) forwards;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-enemy-shadow-hit {
+  animation: enemyShadowHit 0.25s steps(4, end) forwards;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+
