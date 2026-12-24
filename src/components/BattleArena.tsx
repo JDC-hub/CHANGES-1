@@ -278,6 +278,9 @@ interface BattleEnemyUnit {
   slashColor: string | null;
   attackPhase: 'idle' | 'windup' | 'lunge';
   attackGlowColor: string | null;
+  dashOffsetX?: number;
+  dashOffsetY?: number;
+  isDashing?: boolean;
   mercenaryId?: string;
   stagger?: number;
   maxStagger?: number;
@@ -543,10 +546,9 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           isBossReward: false,
           isChaosIntrusion: true,
           units: [
-            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.54, atkMult: 0.62, isChaosIntrusion: true },
-            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.38, atkMult: 0.46, isChaosIntrusion: true },
-            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.38, atkMult: 0.46, isChaosIntrusion: true },
-            { name: mageName, tier: 'regular', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.38, atkMult: 0.48, isChaosIntrusion: true },
+            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.66, atkMult: 0.72, isChaosIntrusion: true },
+            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.48, atkMult: 0.56, isChaosIntrusion: true },
+            { name: mageName, tier: 'regular', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.48, atkMult: 0.56, isChaosIntrusion: true },
           ],
         },
         {
@@ -564,10 +566,9 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           isBossReward: false,
           isChaosIntrusion: true,
           units: [
-            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.56, atkMult: 0.66, isChaosIntrusion: true },
-            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.56, atkMult: 0.66, isChaosIntrusion: true },
-            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.4, atkMult: 0.48, isChaosIntrusion: true },
-            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.4, atkMult: 0.48, isChaosIntrusion: true },
+            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.66, atkMult: 0.74, isChaosIntrusion: true },
+            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.66, atkMult: 0.74, isChaosIntrusion: true },
+            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.5, atkMult: 0.58, isChaosIntrusion: true },
           ],
         },
         {
@@ -614,10 +615,9 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           isBossReward: false,
           isChaosIntrusion: true,
           units: [
-            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.6, atkMult: 0.72, isChaosIntrusion: true },
-            { name: titanName, tier: 'elite', archetype: 'chaos_juggernaut', element: 'Chaos', hpMult: 0.66, atkMult: 0.74, isChaosIntrusion: true },
-            { name: houndName, tier: 'elite', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.58, atkMult: 0.7, isChaosIntrusion: true },
-            { name: houndName, tier: 'regular', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.42, atkMult: 0.5, isChaosIntrusion: true },
+            { name: mageName, tier: 'elite', archetype: 'chaos_mage', element: 'Chaos', hpMult: 0.68, atkMult: 0.78, isChaosIntrusion: true },
+            { name: titanName, tier: 'elite', archetype: 'chaos_juggernaut', element: 'Chaos', hpMult: 0.76, atkMult: 0.82, isChaosIntrusion: true },
+            { name: houndName, tier: 'elite', archetype: 'chaos_hound', element: 'Chaos', hpMult: 0.66, atkMult: 0.76, isChaosIntrusion: true },
           ],
         },
         {
@@ -684,7 +684,7 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
         {
           eventTag: 'HQ Outer Vanguard',
           isBossReward: false,
-          units: Array.from({ length: 4 }, (_, i) => makeRegular(i, 0.42, 0.48)),
+          units: Array.from({ length: 3 }, (_, i) => makeRegular(i, 0.54, 0.58)),
         },
         {
           eventTag: 'HQ Elite Guard',
@@ -695,12 +695,12 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
               tier: 'miniboss',
               archetype: eliteArch,
               element: bossEl,
-              hpMult: 1.45,
-              atkMult: 1.08,
+              hpMult: 1.55,
+              atkMult: 1.12,
               isBossUnit: true,
             },
-            makeElite(0, 0.62, 0.68),
-            ...Array.from({ length: 2 }, (_, i) => makeRegular(i, 0.4, 0.46)),
+            makeElite(0, 0.7, 0.74),
+            makeRegular(0, 0.48, 0.54),
           ],
         },
         {
@@ -713,13 +713,13 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
               tier: resolvedTier,
               archetype: bossArch,
               element: bossEl,
-              hpMult: bossHpMult,
-              atkMult: bossAtkMult,
+              hpMult: Number((bossHpMult * 1.1).toFixed(2)),
+              atkMult: Number((bossAtkMult * 1.06).toFixed(2)),
               isBossUnit: true,
               isGeneralBoss: stage.isGeneralBoss,
             },
-            makeElite(0, 0.64, 0.72),
-            ...Array.from({ length: 2 }, (_, i) => makeRegular(i, 0.42, 0.48)),
+            makeElite(0, 0.72, 0.78),
+            makeRegular(0, 0.5, 0.56),
           ],
         },
       ];
@@ -743,13 +743,13 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
             tier: resolvedTier,
             archetype: bossArch,
             element: bossEl,
-            hpMult: bossHpMult,
-            atkMult: bossAtkMult,
+            hpMult: Number((bossHpMult * 1.1).toFixed(2)),
+            atkMult: Number((bossAtkMult * 1.05).toFixed(2)),
             isBossUnit: true,
             isGeneralBoss: stage.isGeneralBoss,
           },
-          makeElite(0, 0.62, 0.68),
-          ...Array.from({ length: guardCount - 1 }, (_, i) => makeRegular(i, 0.4, 0.46)),
+          makeElite(0, 0.7, 0.74),
+          ...(guardCount >= 2 ? [makeRegular(0, 0.48, 0.54)] : []),
         ],
       },
     ];
@@ -758,23 +758,22 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
   const preset = stage.wavePreset ?? 'standard';
   const earlyPrologue = stage.id <= 3;
 
-  // WAVE 1 (Every level): Regular vanguard (3-5 enemies)
-  const w1Count = earlyPrologue ? 3 : stage.id <= 12 ? 4 : Math.random() < 0.55 ? 5 : 4;
+  // WAVE 1 (Every level): Regular vanguard (2-3 enemies)
+  const w1Count = earlyPrologue ? 2 : Math.random() < 0.65 ? 3 : 2;
   const w1PerHp = Number((1.62 / w1Count).toFixed(2));
   const wave1: ActiveEncounterWave = {
     eventTag: 'Regular Vanguard',
     isBossReward: false,
     units: Array.from({ length: w1Count }, (_, i) =>
-      makeRegular(i, w1PerHp, w1Count >= 5 ? 0.46 : w1Count === 4 ? 0.5 : 0.54)
+      makeRegular(i, w1PerHp, w1Count === 3 ? 0.58 : 0.66)
     ),
   };
 
   // WAVE 2:
-  // - city_end: Mini-Boss (+ escorts)
-  // - standard / settlement_end: Elite + Regular mixed squad (or rare Chaos Rift Intrusion)
+  // - city_end: Mini-Boss (+ escorts, max 3 total)
+  // - standard / settlement_end: Elite + Regular mixed squad (2-3 total)
   let wave2: ActiveEncounterWave;
   if (preset === 'city_end') {
-    const miniEscorts = 3;
     wave2 = {
       eventTag: 'Mini-Boss Guard',
       isBossReward: false,
@@ -784,12 +783,12 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: 'miniboss',
           archetype: stage.minibossArchetype ?? 'siege',
           element: stage.minibossElement ?? stage.element ?? 'Shadow',
-          hpMult: 1.45,
-          atkMult: 1.08,
+          hpMult: 1.58,
+          atkMult: 1.12,
           isBossUnit: true,
         },
-        makeElite(0, 0.6, 0.66),
-        ...Array.from({ length: miniEscorts - 1 }, (_, i) => makeRegular(i, 0.38, 0.44)),
+        makeElite(0, 0.68, 0.74),
+        makeRegular(0, 0.46, 0.52),
       ],
     };
   } else if (stage.id >= 4 && Math.random() < 0.11) {
@@ -804,8 +803,8 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: agent.tier,
           archetype: agent.archetype,
           element: agent.element,
-          hpMult: 1.24,
-          atkMult: 1.04,
+          hpMult: 1.38,
+          atkMult: 1.1,
           isBossUnit: true,
           isChaosIntrusion: true,
         },
@@ -814,62 +813,53 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: 'regular',
           archetype: 'thrall',
           element: 'Chaos',
-          hpMult: 0.25,
-          atkMult: 0.32,
+          hpMult: 0.34,
+          atkMult: 0.4,
         },
         {
           name: 'Chaos Rift-Corsair',
           tier: 'regular',
           archetype: 'corsair',
           element: 'Chaos',
-          hpMult: 0.25,
-          atkMult: 0.32,
-        },
-        {
-          name: 'Chaos Rift-Thrall',
-          tier: 'regular',
-          archetype: 'thrall',
-          element: 'Chaos',
-          hpMult: 0.25,
-          atkMult: 0.32,
+          hpMult: 0.34,
+          atkMult: 0.4,
         },
       ],
     };
   } else {
     const eliteCount = stage.id >= 18 ? 2 : 1;
-    const totalW2 = earlyPrologue ? 4 : Math.random() < 0.5 ? 5 : 4;
-    const regCount = Math.max(1, totalW2 - eliteCount);
+    const totalW2 = earlyPrologue ? 2 : 3;
+    const regCount = Math.max(0, totalW2 - eliteCount);
     wave2 = {
       eventTag: 'Elite & Regular Mix',
       isBossReward: false,
       units: [
         ...Array.from({ length: eliteCount }, (_, i) =>
-          makeElite(i, eliteCount === 2 ? 0.6 : 0.74, 0.72)
+          makeElite(i, eliteCount === 2 ? 0.68 : 0.86, eliteCount === 2 ? 0.78 : 0.82)
         ),
-        ...Array.from({ length: regCount }, (_, i) => makeRegular(i, 0.38, 0.46)),
+        ...Array.from({ length: regCount }, (_, i) => makeRegular(i, 0.48, 0.54)),
       ],
     };
   }
 
-  // WAVE 3 (Mid-late reinforcement wave for 4-wave normal stages & 5-wave chapter finales)
+  // WAVE 3 (Mid-late reinforcement wave: 2-3 enemies)
   const midEliteCount =
     preset === 'city_end' || stage.id >= 24 || stage.continentId === 'air' ? 2 : 1;
-  const midRegCount = earlyPrologue ? 2 : 3;
+  const midRegCount = earlyPrologue ? 1 : Math.max(1, 3 - midEliteCount);
   const waveMid: ActiveEncounterWave = {
     eventTag: preset === 'city_end' ? 'Citadel Inner Guard' : 'Heavy Vanguard',
     isBossReward: false,
     units: [
       ...Array.from({ length: midEliteCount }, (_, i) =>
-        makeElite(i, midEliteCount === 2 ? 0.58 : 0.72, 0.7)
+        makeElite(i, midEliteCount === 2 ? 0.68 : 0.84, midEliteCount === 2 ? 0.76 : 0.8)
       ),
-      ...Array.from({ length: midRegCount }, (_, i) => makeRegular(i, 0.38, 0.46)),
-    ],
+      ...Array.from({ length: midRegCount }, (_, i) => makeRegular(i, 0.48, 0.54)),
+    ].slice(0, 3),
   };
 
-  // WAVE 4 (Extra elite buffer for 5-wave chapter finales; for standard 4-wave levels this skips straight to waveEnd)
+  // WAVE 4 (Extra elite buffer for 5-wave chapter finales; max 3 enemies)
   let wavePreBoss: ActiveEncounterWave | null = null;
   if (preset === 'city_end') {
-    const miniEscorts = 3;
     wavePreBoss = {
       eventTag: 'Mini-Boss Guard',
       isBossReward: false,
@@ -879,12 +869,12 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: 'miniboss',
           archetype: stage.minibossArchetype ?? 'siege',
           element: stage.minibossElement ?? stage.element ?? 'Shadow',
-          hpMult: 1.45,
-          atkMult: 1.08,
+          hpMult: 1.58,
+          atkMult: 1.12,
           isBossUnit: true,
         },
-        makeElite(0, 0.6, 0.66),
-        ...Array.from({ length: miniEscorts - 1 }, (_, i) => makeRegular(i, 0.38, 0.44)),
+        makeElite(0, 0.68, 0.74),
+        makeRegular(0, 0.46, 0.52),
       ],
     };
   } else if (preset === 'settlement_end') {
@@ -892,16 +882,15 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
       eventTag: 'Commander Vanguard',
       isBossReward: false,
       units: [
-        ...Array.from({ length: 2 }, (_, i) => makeElite(i, 0.62, 0.7)),
-        ...Array.from({ length: 2 }, (_, i) => makeRegular(i, 0.4, 0.46)),
+        ...Array.from({ length: 2 }, (_, i) => makeElite(i, 0.7, 0.76)),
+        makeRegular(0, 0.48, 0.54),
       ],
     };
   }
 
-  // FINAL WAVE (Wave 4 on standard story levels, Wave 5 on final chapter level):
+  // FINAL WAVE (1-3 enemies for crisp, impactful boss & elite fights):
   let waveEnd: ActiveEncounterWave;
   if (preset === 'city_end') {
-    const guards = stage.id >= 30 || stage.continentId === 'air' ? 4 : 3;
     waveEnd = {
       eventTag: stage.isGeneralBoss ? 'Darkness General' : 'City Boss',
       isBossReward: true,
@@ -912,17 +901,17 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: stage.bossTier ?? 'boss',
           archetype: stage.bossArchetype ?? (stage.isGeneralBoss ? 'general' : 'siege'),
           element: stage.bossElement ?? stage.element ?? 'Ash',
-          hpMult: 1.92,
-          atkMult: 1.16,
+          hpMult: 2.15,
+          atkMult: 1.22,
           isBossUnit: true,
           isGeneralBoss: stage.isGeneralBoss,
         },
-        makeElite(0, 0.6, 0.66),
-        ...Array.from({ length: guards - 1 }, (_, i) => makeRegular(i, 0.38, 0.44)),
+        ...(stage.id <= 15
+          ? []
+          : [makeElite(0, 0.68, 0.72), makeRegular(0, 0.46, 0.52)]),
       ],
     };
   } else if (preset === 'settlement_end') {
-    const guards = stage.id >= 18 || stage.continentId === 'air' ? 3 : 2;
     waveEnd = {
       eventTag: 'Mini-Boss',
       isBossReward: true,
@@ -932,22 +921,21 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
           tier: 'miniboss',
           archetype: stage.minibossArchetype ?? 'siege',
           element: stage.minibossElement ?? stage.element ?? 'Shadow',
-          hpMult: 1.62,
-          atkMult: 1.1,
+          hpMult: 1.78,
+          atkMult: 1.16,
           isBossUnit: true,
         },
-        makeElite(0, 0.58, 0.64),
-        ...Array.from({ length: guards - 1 }, (_, i) => makeRegular(i, 0.38, 0.44)),
+        makeElite(0, 0.66, 0.72),
+        makeRegular(0, 0.44, 0.5),
       ],
     };
   } else {
-    const eliteSquadCount =
-      earlyPrologue ? 3 : stage.id >= 18 || stage.continentId === 'air' ? 4 : 3;
+    const eliteSquadCount = earlyPrologue ? 2 : 3;
     waveEnd = {
       eventTag: 'Elite Squadron',
       isBossReward: true,
       units: Array.from({ length: eliteSquadCount }, (_, i) =>
-        makeElite(i, Number((1.88 / eliteSquadCount).toFixed(2)), eliteSquadCount >= 4 ? 0.66 : 0.72)
+        makeElite(i, Number((1.88 / eliteSquadCount).toFixed(2)), eliteSquadCount === 3 ? 0.74 : 0.84)
       ),
     };
   }
@@ -964,6 +952,24 @@ function buildEncounterQueue(stage: StageDef, isTrialMode: boolean): ActiveEncou
     : [wave1, wave2, waveEnd];
 }
 
+function isMeleeEnemyUnit(unit: BattleEnemyUnit): boolean {
+  const arch = (unit.archetype ?? '').toLowerCase();
+  const nm = (unit.name ?? '').toLowerCase();
+  if (
+    arch.includes('mage') ||
+    arch.includes('caster') ||
+    arch.includes('archer') ||
+    arch.includes('ranger') ||
+    arch.includes('wizard') ||
+    arch.includes('lich')
+  ) {
+    return false;
+  }
+  const rangedPattern =
+    /\b(archer|bow|bowman|crossbow|mage|wizard|sorcer\w*|witch|warlock|acolyte|priest|cleric|oracle|arcanist|sniper|gunner|cannon\w*|bombard\w*|artillery|slinger|necromancer|druid|shaman|invoker|elementalist|pyromancer|cryomancer|astromancer|scribe|marksman|rifle\w*|sharpshooter)\b/;
+  return !rangedPattern.test(nm);
+}
+
 function buildWaveUnits(
   stage: StageDef,
   wave: ActiveEncounterWave,
@@ -972,7 +978,7 @@ function buildWaveUnits(
   worldLevelOffset = 0
 ): BattleEnemyUnit[] {
   const ordered = [...wave.units]
-    .slice(0, 5)
+    .slice(0, 3)
     .sort((a, b) => getBlueprintFrontPriority(b) - getBlueprintFrontPriority(a));
   const total = ordered.length;
   const stageBaseLv = stage.enemyLevel ?? inferEnemyLevelFromPower(stage.recommendedCp);
@@ -3856,175 +3862,239 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
         )
       );
 
-      const slashId = vfxCounter.current++;
-      setEnemySlashVfx({ id: slashId, color: leadColor });
-      window.setTimeout(() => {
-        setEnemySlashVfx((cur) => (cur?.id === slashId ? null : cur));
-      }, waitMs(320));
-
-      // Trigger full elemental pixel-art VFX on enemy skill & heavy attacks
-      if (intent.kind === 'skill' || intent.kind === 'heavy') {
-        const skillEl = intent.kind === 'skill' && intent.skill ? intent.skill.element : attacker.element;
-        const skillHits = intent.kind === 'skill' && intent.skill ? intent.skill.hits ?? 1 : 1;
-        const isHeavyOrBoss =
-          Boolean(intent.kind === 'skill' && intent.skill?.isHeavy) ||
-          intent.kind === 'heavy' ||
-          attacker.tier === 'overlord' ||
-          attacker.tier === 'continent_boss';
-        let enemyAnchor = { x: 76, y: 66 };
-        let heroAnchor = { x: 18, y: 78 };
-        const stageRect = stageContainerRef.current?.getBoundingClientRect();
-        const cardRect = enemyCardRefs.current.get(attacker.uid)?.getBoundingClientRect();
-        const heroRect = heroStageAnchorRef.current?.getBoundingClientRect();
-        if (stageRect && stageRect.width > 0 && stageRect.height > 0) {
-          if (cardRect) {
-            enemyAnchor = {
-              x: Math.max(40, Math.min(92, ((cardRect.left + cardRect.width * 0.5 - stageRect.left) / stageRect.width) * 100)),
-              y: Math.max(35, Math.min(88, ((cardRect.top + cardRect.height * 0.55 - stageRect.top) / stageRect.height) * 100)),
-            };
-          }
-          if (heroRect) {
-            heroAnchor = {
-              x: Math.max(10, Math.min(40, ((heroRect.left + heroRect.width * 0.5 - stageRect.left) / stageRect.width) * 100)),
-              y: Math.max(45, Math.min(90, ((heroRect.top + heroRect.height * 0.62 - stageRect.top) / stageRect.height) * 100)),
-            };
-          }
+      const executeStrikeImpact = () => {
+        if (defeated || victoryLockRef.current) return;
+        const liveAttacker = enemiesRef.current.find((e) => e.uid === attackerUid && e.hp > 0);
+        if (!liveAttacker) return;
+        const stillFrozen =
+          liveAttacker.effects.some((e) => e.id === 'frozen') ||
+          (liveAttacker.staggeredSec ?? 0) > 0 ||
+          (liveAttacker.staggeredTurns ?? 0) > 0;
+        if (stillFrozen) {
+          enemiesRef.current = enemiesRef.current.map((u) =>
+            u.uid === attackerUid
+              ? { ...u, dashOffsetX: 0, dashOffsetY: 0, isDashing: false, attackPhase: 'idle' }
+              : u
+          );
+          setEnemies([...enemiesRef.current]);
+          return;
         }
-        const enemyVfxId = vfxCounter.current++;
-        setActiveEnemyVfx({
-          vfx: {
-            id: enemyVfxId,
-            color: getEnemyElementColor(skillEl),
-            element: skillEl,
-            classType: 'mage',
-            hits: skillHits,
-            isUltimate: Boolean(
-              isHeavyOrBoss &&
-                (attacker.tier === 'boss' ||
-                  attacker.tier === 'continent_boss' ||
-                  attacker.tier === 'overlord')
-            ),
-            isCrit: Boolean(intent.kind === 'skill' && intent.skill?.isHeavy),
-            caster: 'enemy',
-          },
-          enemyAnchor,
-          heroAnchor,
-        });
-        const vfxDuration = isHeavyOrBoss ? 720 : 580;
+
+        const slashId = vfxCounter.current++;
+        setEnemySlashVfx({ id: slashId, color: leadColor });
         window.setTimeout(() => {
-          setActiveEnemyVfx((cur) => (cur?.vfx.id === enemyVfxId ? null : cur));
-        }, waitMs(vfxDuration));
-      }
+          setEnemySlashVfx((cur) => (cur?.id === slashId ? null : cur));
+        }, waitMs(320));
 
-      setHeroAction('hit');
-      window.setTimeout(() => setHeroAction('idle'), waitMs(200));
-
-      const isParryTiming = guardActive && (intent.kind === 'heavy' || intent.kind === 'skill');
-      let finalDmgTaken = leadDmg;
-
-      if (isParryTiming) {
-        sound.playGuardParry();
-        finalDmgTaken = Math.max(3, Math.round(leadDmg * 0.25));
-        const parryRatio = state.heroClass === 'swordsman' ? 1.12 : 0.95;
-        const counterDmg = Math.max(12, Math.round(statsRef.current.atk * parryRatio));
-        const parryLight = Math.max(
-          4,
-          Math.round(12 * (1 + (statsRef.current.lightGainBonus ?? 0) / 100))
-        );
-        setLightCharge((c) => Math.min(100, c + parryLight));
-        addPopup(`PARRY! -${formatCompact(finalDmgTaken)} +${parryLight}%✦`, 'hero', false, false, false, 0, -14, undefined, 'parry');
-        addPopup(`COUNTER -${formatCompact(counterDmg)}`, 'enemy', true, false, false, 0, -24, attacker.uid, 'skill');
-        appendCombatLog(
-          `Parry! Hero -${formatCompact(finalDmgTaken)} · Counter → ${shortUnitName(attacker.name)}: ${formatCompact(counterDmg)}`,
-          'damage',
-          'crit'
-        );
-        recordDamageDealt('procs', 'Parry Counter', counterDmg, true);
-        appendCombatLog(`Parry! +${parryLight}% Light`, 'status', 'status');
-        enemiesRef.current = enemiesRef.current.map((u) => {
-          if (u.uid !== attacker.uid) return u;
-          const ascPerk = getEffectiveAscensionCombatPerk(state.ascendedClass, state.act3AscendedClass);
-          const parryStagHit = Math.round(28 * (ascPerk?.parryStaggerMult ?? 1));
-          const nextStag = (u.maxStagger ?? 0) > 0 ? Math.max(0, (u.stagger ?? 0) - parryStagHit) : (u.stagger ?? 0);
-          const broke = (u.maxStagger ?? 0) > 0 && nextStag <= 0 && (u.staggeredSec ?? 0) <= 0;
-          if (broke) {
-            sound.playStaggerBreak();
-            appendCombatLog(`Stagger Break! ${shortUnitName(u.name)}`, 'status', 'status');
-          }
-          return {
-            ...u,
-            hp: Math.max(1, u.hp - counterDmg),
-            stagger: nextStag,
-            staggeredSec: broke ? 3.0 : u.staggeredSec,
-            staggeredTurns: broke ? 1 : u.staggeredTurns,
-            isHit: true,
-          };
-        });
-      } else {
-        sound.playHit(false);
-        addPopup(
-          guardActive ? `-${formatCompact(leadDmg)} GUARD` : `-${formatCompact(leadDmg)}`,
-          'hero',
-          false,
-          false,
-          false,
-          undefined,
-          undefined,
-          undefined,
-          guardActive ? 'parry' : 'normal'
-        );
-        appendCombatLog(
-          `${shortUnitName(attacker.name)} → Hero: -${formatCompact(leadDmg)}${guardActive ? ' (Guard)' : ''}`,
-          'damage',
-          'damage'
-        );
-      }
-
-      // Hero Thorns reflection
-      const heroThornsBuff = heroEffectsRef.current.find((e) => e.id === 'thorns');
-      const ascThorns =
-        getActiveAscensionDef(state.heroClass, state.ascendedClass)?.passiveBonuses?.thornsPct ?? 0;
-      const totalThornsPct = (heroThornsBuff?.value ?? 0) + ascThorns;
-      if (totalThornsPct > 0 && finalDmgTaken > 0) {
-        const reflectAmt = Math.max(4, Math.round((finalDmgTaken * totalThornsPct) / 100));
-        addPopup(`-${formatCompact(reflectAmt)} THORNS`, 'enemy', false, false, true, 0, -14, attacker.uid);
-        appendCombatLog(
-          `Thorns → ${shortUnitName(attacker.name)}: ${formatCompact(reflectAmt)}`,
-          'damage',
-          'damage'
-        );
-        recordDamageDealt('procs', 'Thorns', reflectAmt, false);
-        enemiesRef.current = enemiesRef.current.map((u) =>
-          u.uid === attacker.uid ? { ...u, hp: Math.max(1, u.hp - reflectAmt), isHit: true } : u
-        );
-      }
-
-      // Apply lunge flash, self buff, and refresh next intent
-      enemiesRef.current = enemiesRef.current.map((u) =>
-        u.uid === attacker.uid
-          ? {
-              ...u,
-              turnCount: u.turnCount + 1,
-              effects: appliedSelfBuff ? upsertEffect(u.effects, appliedSelfBuff) : u.effects,
-              intent: pickNextIntentForUnit(u.tier, u.kit),
-              attackPhase: 'lunge',
-              attackGlowColor: leadColor,
-              attackTimerSec: 0,
-              castWindupSec: 0,
-              castWindupMaxSec: 0,
+        // Trigger full elemental pixel-art VFX on enemy skill & heavy attacks
+        if (intent.kind === 'skill' || intent.kind === 'heavy') {
+          const skillEl = intent.kind === 'skill' && intent.skill ? intent.skill.element : liveAttacker.element;
+          const skillHits = intent.kind === 'skill' && intent.skill ? intent.skill.hits ?? 1 : 1;
+          const isHeavyOrBoss =
+            Boolean(intent.kind === 'skill' && intent.skill?.isHeavy) ||
+            intent.kind === 'heavy' ||
+            liveAttacker.tier === 'overlord' ||
+            liveAttacker.tier === 'continent_boss';
+          let enemyAnchor = { x: 76, y: 66 };
+          let heroAnchor = { x: 18, y: 78 };
+          const stageRect = stageContainerRef.current?.getBoundingClientRect();
+          const cardRect = enemyCardRefs.current.get(liveAttacker.uid)?.getBoundingClientRect();
+          const heroRect = heroStageAnchorRef.current?.getBoundingClientRect();
+          if (stageRect && stageRect.width > 0 && stageRect.height > 0) {
+            if (cardRect) {
+              enemyAnchor = {
+                x: Math.max(20, Math.min(92, ((cardRect.left + cardRect.width * 0.5 - stageRect.left) / stageRect.width) * 100)),
+                y: Math.max(35, Math.min(88, ((cardRect.top + cardRect.height * 0.55 - stageRect.top) / stageRect.height) * 100)),
+              };
             }
-          : u
-      );
-      setEnemies([...enemiesRef.current]);
+            if (heroRect) {
+              heroAnchor = {
+                x: Math.max(10, Math.min(40, ((heroRect.left + heroRect.width * 0.5 - stageRect.left) / stageRect.width) * 100)),
+                y: Math.max(45, Math.min(90, ((heroRect.top + heroRect.height * 0.62 - stageRect.top) / stageRect.height) * 100)),
+              };
+            }
+          }
+          const enemyVfxId = vfxCounter.current++;
+          setActiveEnemyVfx({
+            vfx: {
+              id: enemyVfxId,
+              color: getEnemyElementColor(skillEl),
+              element: skillEl,
+              classType: 'mage',
+              hits: skillHits,
+              isUltimate: Boolean(
+                isHeavyOrBoss &&
+                  (liveAttacker.tier === 'boss' ||
+                    liveAttacker.tier === 'continent_boss' ||
+                    liveAttacker.tier === 'overlord')
+              ),
+              isCrit: Boolean(intent.kind === 'skill' && intent.skill?.isHeavy),
+              caster: 'enemy',
+            },
+            enemyAnchor,
+            heroAnchor,
+          });
+          const vfxDuration = isHeavyOrBoss ? 720 : 580;
+          window.setTimeout(() => {
+            setActiveEnemyVfx((cur) => (cur?.vfx.id === enemyVfxId ? null : cur));
+          }, waitMs(vfxDuration));
+        }
 
-      window.setTimeout(() => {
+        setHeroAction('hit');
+        window.setTimeout(() => setHeroAction('idle'), waitMs(220));
+
+        const isParryTiming = guardActive && (intent.kind === 'heavy' || intent.kind === 'skill');
+        let finalDmgTaken = leadDmg;
+
+        if (isParryTiming) {
+          sound.playGuardParry();
+          finalDmgTaken = Math.max(3, Math.round(leadDmg * 0.25));
+          const parryRatio = state.heroClass === 'swordsman' ? 1.12 : 0.95;
+          const counterDmg = Math.max(12, Math.round(statsRef.current.atk * parryRatio));
+          const parryLight = Math.max(
+            4,
+            Math.round(12 * (1 + (statsRef.current.lightGainBonus ?? 0) / 100))
+          );
+          setLightCharge((c) => Math.min(100, c + parryLight));
+          addPopup(`PARRY! -${formatCompact(finalDmgTaken)} +${parryLight}%✦`, 'hero', false, false, false, 0, -14, undefined, 'parry');
+          addPopup(`COUNTER -${formatCompact(counterDmg)}`, 'enemy', true, false, false, 0, -24, liveAttacker.uid, 'skill');
+          appendCombatLog(
+            `Parry! Hero -${formatCompact(finalDmgTaken)} · Counter → ${shortUnitName(liveAttacker.name)}: ${formatCompact(counterDmg)}`,
+            'damage',
+            'crit'
+          );
+          recordDamageDealt('procs', 'Parry Counter', counterDmg, true);
+          appendCombatLog(`Parry! +${parryLight}% Light`, 'status', 'status');
+          enemiesRef.current = enemiesRef.current.map((u) => {
+            if (u.uid !== liveAttacker.uid) return u;
+            const ascPerk = getEffectiveAscensionCombatPerk(state.ascendedClass, state.act3AscendedClass);
+            const parryStagHit = Math.round(28 * (ascPerk?.parryStaggerMult ?? 1));
+            const nextStag = (u.maxStagger ?? 0) > 0 ? Math.max(0, (u.stagger ?? 0) - parryStagHit) : (u.stagger ?? 0);
+            const broke = (u.maxStagger ?? 0) > 0 && nextStag <= 0 && (u.staggeredSec ?? 0) <= 0;
+            if (broke) {
+              sound.playStaggerBreak();
+              appendCombatLog(`Stagger Break! ${shortUnitName(u.name)}`, 'status', 'status');
+            }
+            return {
+              ...u,
+              hp: Math.max(1, u.hp - counterDmg),
+              stagger: nextStag,
+              staggeredSec: broke ? 3.0 : u.staggeredSec,
+              staggeredTurns: broke ? 1 : u.staggeredTurns,
+              isHit: true,
+            };
+          });
+        } else {
+          sound.playHit(false);
+          addPopup(
+            guardActive ? `-${formatCompact(leadDmg)} GUARD` : `-${formatCompact(leadDmg)}`,
+            'hero',
+            false,
+            false,
+            false,
+            undefined,
+            undefined,
+            undefined,
+            guardActive ? 'parry' : 'normal'
+          );
+          appendCombatLog(
+            `${shortUnitName(liveAttacker.name)} → Hero: -${formatCompact(leadDmg)}${guardActive ? ' (Guard)' : ''}`,
+            'damage',
+            'damage'
+          );
+        }
+
+        // Hero Thorns reflection
+        const heroThornsBuff = heroEffectsRef.current.find((e) => e.id === 'thorns');
+        const ascThorns =
+          getActiveAscensionDef(state.heroClass, state.ascendedClass)?.passiveBonuses?.thornsPct ?? 0;
+        const totalThornsPct = (heroThornsBuff?.value ?? 0) + ascThorns;
+        if (totalThornsPct > 0 && finalDmgTaken > 0) {
+          const reflectAmt = Math.max(4, Math.round((finalDmgTaken * totalThornsPct) / 100));
+          addPopup(`-${formatCompact(reflectAmt)} THORNS`, 'enemy', false, false, true, 0, -14, liveAttacker.uid);
+          appendCombatLog(
+            `Thorns → ${shortUnitName(liveAttacker.name)}: ${formatCompact(reflectAmt)}`,
+            'damage',
+            'damage'
+          );
+          recordDamageDealt('procs', 'Thorns', reflectAmt, false);
+          enemiesRef.current = enemiesRef.current.map((u) =>
+            u.uid === liveAttacker.uid ? { ...u, hp: Math.max(1, u.hp - reflectAmt), isHit: true } : u
+          );
+        }
+
+        // Apply lunge flash, self buff, and refresh next intent
         enemiesRef.current = enemiesRef.current.map((u) =>
-          u.uid === attacker.uid ? { ...u, attackPhase: 'idle', attackGlowColor: null, isHit: false } : u
+          u.uid === liveAttacker.uid
+            ? {
+                ...u,
+                turnCount: u.turnCount + 1,
+                effects: appliedSelfBuff ? upsertEffect(u.effects, appliedSelfBuff) : u.effects,
+                intent: pickNextIntentForUnit(u.tier, u.kit),
+                attackPhase: 'lunge',
+                attackGlowColor: leadColor,
+                attackTimerSec: 0,
+                castWindupSec: 0,
+                castWindupMaxSec: 0,
+              }
+            : u
         );
         setEnemies([...enemiesRef.current]);
-      }, waitMs(220));
 
-      applyHeroDamageWithShield(finalDmgTaken, true);
+        window.setTimeout(() => {
+          enemiesRef.current = enemiesRef.current.map((u) =>
+            u.uid === liveAttacker.uid
+              ? {
+                  ...u,
+                  attackPhase: 'idle',
+                  attackGlowColor: null,
+                  isHit: false,
+                  dashOffsetX: 0,
+                  dashOffsetY: 0,
+                  isDashing: false,
+                }
+              : u
+          );
+          setEnemies([...enemiesRef.current]);
+        }, waitMs(260));
+
+        applyHeroDamageWithShield(finalDmgTaken, true);
+      };
+
+      // Realistic melee dash-to-hero before slashing!
+      if (isMeleeEnemyUnit(attacker)) {
+        const cardRect = enemyCardRefs.current.get(attacker.uid)?.getBoundingClientRect();
+        const heroRect = heroStageAnchorRef.current?.getBoundingClientRect();
+        let dashX = -110;
+        let dashY = 0;
+        if (cardRect && heroRect) {
+          const heroStopX = heroRect.left + heroRect.width * 0.72;
+          dashX = Math.round(heroStopX - cardRect.left);
+          dashX = Math.min(-24, Math.max(-520, dashX));
+          dashY = Math.round(heroRect.bottom - cardRect.bottom);
+          dashY = Math.max(-90, Math.min(90, dashY));
+        }
+        // Reset attack timers immediately so the tick loop doesn't re-fire mid-dash
+        enemiesRef.current = enemiesRef.current.map((u) =>
+          u.uid === attacker.uid
+            ? {
+                ...u,
+                dashOffsetX: dashX,
+                dashOffsetY: dashY,
+                isDashing: true,
+                attackPhase: 'windup',
+                attackGlowColor: leadColor,
+                attackTimerSec: 0,
+                castWindupSec: 0,
+                castWindupMaxSec: 0,
+              }
+            : u
+        );
+        setEnemies([...enemiesRef.current]);
+        window.setTimeout(executeStrikeImpact, waitMs(135));
+      } else {
+        executeStrikeImpact();
+      }
     },
     [addPopup, appendCombatLog, applyHeroDamageWithShield, defeated, recordDamageDealt, state.ascendedClass, state.heroClass, tryApplyHeroDebuff, waitMs]
   );
@@ -5955,18 +6025,17 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
         ? unit.isBossUnit
           ? 122
           : 102
-        : count <= 3
+        : count === 2
         ? unit.isBossUnit
-          ? 80
-          : 64
-        : count === 4
-        ? unit.isBossUnit
-          ? 68
-          : 54
+          ? 94
+          : 78
         : unit.isBossUnit
-        ? 64
-        : 48;
+        ? 82
+        : 66;
     const spriteSize = Math.max(36, Math.round(baseSpriteSize * spriteScale));
+    const dashX = unit.dashOffsetX ?? 0;
+    const dashY = unit.dashOffsetY ?? 0;
+    const isMovingToHero = Boolean(unit.isDashing || dashX !== 0 || dashY !== 0);
 
     return (
       <div
@@ -5975,7 +6044,16 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           if (el) enemyCardRefs.current.set(unit.uid, el);
           else enemyCardRefs.current.delete(unit.uid);
         }}
-        className="relative flex flex-col items-center group"
+        className={`relative flex flex-col items-center group transition-transform ${
+          isMovingToHero
+            ? 'z-40 duration-[135ms] ease-out'
+            : 'duration-[180ms] ease-in-out'
+        }`}
+        style={
+          dashX !== 0 || dashY !== 0
+            ? { transform: `translate3d(${dashX}px, ${dashY}px, 0)` }
+            : undefined
+        }
       >
 
         {/* Slash VFX on hit */}
@@ -6041,17 +6119,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           }`}
           title={`Click to ${isFocused || aliveEnemies.length <= 1 ? 'inspect' : 'target'} ${unit.name}`}
         >
-          {/* Per-Unit Tier & General Badge */}
-          {(unit.tier !== 'regular' || unit.isGeneralBoss) && (
-            <div className="mb-0.5 flex items-center justify-center gap-1 pointer-events-none">
-              <EnemyTierTag tier={unit.tier} compact />
-              {unit.isGeneralBoss && (
-                <span className="px-1 py-0.5 rounded bg-rose-950/90 border border-rose-500/60 text-rose-200 text-[9px] font-bold font-pixel leading-none">
-                  GENERAL
-                </span>
-              )}
-            </div>
-          )}
+          {/* Tier pill removed — now rendered as inline symbol + micro HP bar badge */}
 
           <div className="relative inline-flex items-center justify-center">
             {(() => {
@@ -6226,57 +6294,164 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 : 'w-32 sm:w-40 mt-1'
             }
           >
-            <div className="flex items-center text-[9px] sm:text-[10px] font-bold text-slate-100 font-mono-num drop-shadow">
-              <span className="truncate">{unit.name.split(',')[0]}</span>
-            </div>
+            {(() => {
+              const tierCfg = ENEMY_TIER_CONFIG[unit.tier];
+              const isNonRegular = unit.tier !== 'regular' || Boolean(unit.isGeneralBoss);
+              const iconColor = unit.isGeneralBoss ? '#FDA4AF' : tierCfg.glowHex;
+              const isBossTier =
+                unit.isGeneralBoss ||
+                unit.tier === 'boss' ||
+                unit.tier === 'continent_boss' ||
+                unit.tier === 'overlord';
 
-            {/* Elemental Shield Bar */}
-            {unit.shield > 0 && (
-              <div
-                className="h-1.5 rounded-xs bg-[#0B0E14] border border-cyan-500/70 p-[1px] overflow-hidden mb-0.5"
-                title={`${unit.shieldElement} Shield (${unit.shield}/${unit.maxShield})`}
-              >
-                <div
-                  className="h-full bg-cyan-400 transition-all duration-200"
-                  style={{ width: `${shieldPct}%` }}
-                />
-              </div>
-            )}
+              const renderPixelTierIcon = () => {
+                if (unit.isGeneralBoss || unit.tier === 'boss') {
+                  // 7x7 Pixel Crown
+                  return (
+                    <>
+                      <rect x="0" y="1" width="1" height="1" fill={iconColor} />
+                      <rect x="3" y="0" width="1" height="2" fill={iconColor} />
+                      <rect x="6" y="1" width="1" height="1" fill={iconColor} />
+                      <rect x="0" y="2" width="7" height="3" fill={iconColor} />
+                      <rect x="0" y="5" width="7" height="1" fill="#0B0E14" opacity="0.55" />
+                      <rect x="3" y="2" width="1" height="1" fill="#FFFFFF" opacity="0.85" />
+                    </>
+                  );
+                }
+                if (unit.tier === 'overlord') {
+                  // 7x7 Pixel Skull
+                  return (
+                    <>
+                      <rect x="1" y="0" width="5" height="1" fill={iconColor} />
+                      <rect x="0" y="1" width="7" height="4" fill={iconColor} />
+                      <rect x="1" y="5" width="5" height="2" fill={iconColor} />
+                      <rect x="1" y="2" width="2" height="2" fill="#0B0E14" />
+                      <rect x="4" y="2" width="2" height="2" fill="#0B0E14" />
+                      <rect x="3" y="4" width="1" height="1" fill="#0B0E14" />
+                      <rect x="2" y="6" width="1" height="1" fill="#0B0E14" />
+                      <rect x="4" y="6" width="1" height="1" fill="#0B0E14" />
+                    </>
+                  );
+                }
+                if (unit.tier === 'continent_boss') {
+                  // 7x7 Pixel 4-Point Astral Crest
+                  return (
+                    <>
+                      <rect x="3" y="0" width="1" height="7" fill={iconColor} />
+                      <rect x="0" y="3" width="7" height="1" fill={iconColor} />
+                      <rect x="2" y="2" width="3" height="3" fill={iconColor} />
+                      <rect x="3" y="3" width="1" height="1" fill="#FFFFFF" />
+                    </>
+                  );
+                }
+                if (unit.tier === 'miniboss') {
+                  // 7x7 Pixel Diamond
+                  return (
+                    <>
+                      <rect x="3" y="0" width="1" height="7" fill={iconColor} />
+                      <rect x="2" y="1" width="3" height="5" fill={iconColor} />
+                      <rect x="1" y="2" width="5" height="3" fill={iconColor} />
+                      <rect x="0" y="3" width="7" height="1" fill={iconColor} />
+                      <rect x="2" y="2" width="1" height="1" fill="#FFFFFF" opacity="0.85" />
+                    </>
+                  );
+                }
+                // 7x7 Pixel Star (Elite)
+                return (
+                  <>
+                    <rect x="3" y="0" width="1" height="7" fill={iconColor} />
+                    <rect x="0" y="2" width="7" height="2" fill={iconColor} />
+                    <rect x="2" y="1" width="3" height="4" fill={iconColor} />
+                    <rect x="1" y="5" width="2" height="1" fill={iconColor} />
+                    <rect x="4" y="5" width="2" height="1" fill={iconColor} />
+                    <rect x="1" y="6" width="1" height="1" fill={iconColor} />
+                    <rect x="5" y="6" width="1" height="1" fill={iconColor} />
+                    <rect x="3" y="2" width="1" height="1" fill="#FFFFFF" opacity="0.9" />
+                  </>
+                );
+              };
 
-            {/* Steel Armor Bar */}
-            {unit.armor > 0 && (
-              <div
-                className="h-1.5 rounded-xs bg-[#0B0E14] border border-slate-400/70 p-[1px] overflow-hidden mb-0.5"
-                title={`Steel Armor (${unit.armor}/${unit.maxArmor})`}
-              >
-                <div
-                  className="h-full bg-slate-300 transition-all duration-200"
-                  style={{ width: `${armorPct}%` }}
-                />
-              </div>
-            )}
+              return (
+                <>
+                  <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-bold text-slate-100 font-mono-num drop-shadow">
+                    {isNonRegular && (
+                      <svg
+                        width={9}
+                        height={9}
+                        viewBox="0 0 7 7"
+                        shapeRendering="crispEdges"
+                        aria-label={unit.isGeneralBoss ? 'GENERAL' : tierCfg.label}
+                        className="pixelated shrink-0"
+                        style={{ filter: 'drop-shadow(0 1px 0 #0B0E14)' }}
+                      >
+                        <title>{unit.isGeneralBoss ? 'GENERAL' : tierCfg.label}</title>
+                        {renderPixelTierIcon()}
+                      </svg>
+                    )}
+                    <span className="truncate">{unit.name.split(',')[0]}</span>
+                  </div>
 
-            {/* HP Bar */}
-            <div
-              className={`h-2 rounded-xs bg-[#0B0E14] border p-[1px] overflow-hidden ${
-                isFocused ? 'border-amber-400' : 'border-slate-700'
-              }`}
-            >
-              <div
-                className={`h-full transition-all duration-200 ${
-                  unit.tier === 'overlord'
-                    ? 'bg-fuchsia-500'
-                    : unit.tier === 'boss' || unit.tier === 'continent_boss'
-                    ? 'bg-orange-500'
-                    : unit.tier === 'miniboss'
-                    ? 'bg-amber-400'
-                    : unit.tier === 'elite'
-                    ? 'bg-emerald-400'
-                    : 'bg-rose-500'
-                }`}
-                style={{ width: `${hpPct}%` }}
-              />
-            </div>
+                  {/* Elemental Shield Bar */}
+                  {unit.shield > 0 && (
+                    <div
+                      className="h-1.5 rounded-xs bg-[#0B0E14] border border-cyan-500/70 p-[1px] overflow-hidden mb-0.5"
+                      title={`${unit.shieldElement} Shield (${unit.shield}/${unit.maxShield})`}
+                    >
+                      <div
+                        className="h-full bg-cyan-400 transition-all duration-200"
+                        style={{ width: `${shieldPct}%` }}
+                      />
+                    </div>
+                  )}
+
+                  {/* Steel Armor Bar */}
+                  {unit.armor > 0 && (
+                    <div
+                      className="h-1.5 rounded-xs bg-[#0B0E14] border border-slate-400/70 p-[1px] overflow-hidden mb-0.5"
+                      title={`Steel Armor (${unit.armor}/${unit.maxArmor})`}
+                    >
+                      <div
+                        className="h-full bg-slate-300 transition-all duration-200"
+                        style={{ width: `${armorPct}%` }}
+                      />
+                    </div>
+                  )}
+
+                  {/* HP Bar with Tier-Colored Frame */}
+                  <div
+                    className={`h-2 rounded-xs bg-[#0B0E14] border p-[1px] overflow-hidden ${
+                      isFocused
+                        ? 'border-amber-400'
+                        : isNonRegular
+                        ? unit.isGeneralBoss
+                          ? 'border-rose-500/80'
+                          : tierCfg.badgeBorder
+                        : 'border-slate-700'
+                    }`}
+                    style={
+                      !isFocused && isBossTier
+                        ? { boxShadow: `0 0 6px ${unit.isGeneralBoss ? '#F43F5E55' : `${tierCfg.glowHex}55`}` }
+                        : undefined
+                    }
+                  >
+                    <div
+                      className={`h-full transition-all duration-200 ${
+                        unit.tier === 'overlord'
+                          ? 'bg-fuchsia-500'
+                          : unit.tier === 'boss' || unit.tier === 'continent_boss'
+                          ? 'bg-orange-500'
+                          : unit.tier === 'miniboss'
+                          ? 'bg-amber-400'
+                          : unit.tier === 'elite'
+                          ? 'bg-emerald-400'
+                          : 'bg-rose-500'
+                      }`}
+                      style={{ width: `${hpPct}%` }}
+                    />
+                  </div>
+                </>
+              );
+            })()}
 
             {/* Per-Enemy Attack / Cast Windup Timer Bar */}
             {(() => {
@@ -6400,81 +6575,93 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
               </div>
             )}
 
-            {/* Circular Icon-Only Elemental Status & Buff/Debuff Badges */}
-            {((unit.elemStatuses?.length ?? 0) > 0 || unit.effects.length > 0) && (
-              <div className="mt-1 flex flex-wrap justify-end gap-1">
-                {unit.elemStatuses?.map((st) => {
+            {/* Compact Micro Color Pips for Active Statuses / Effects (max 5 + overflow) */}
+            {((unit.elemStatuses?.length ?? 0) > 0 || unit.effects.length > 0) && (() => {
+              const allPips = [
+                ...(unit.elemStatuses ?? []).map((st) => {
                   const meta = STATUS_META[st.id];
-                  return (
-                    <button
-                      key={`st-${st.id}`}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setInspectedStatus({
-                          source: 'enemy',
-                          enemyUid: unit.uid,
-                          category: 'Elemental Status',
-                          elemId: st.id,
-                          name: meta?.label ?? st.label,
-                          color: st.color,
-                          durationLabel: `${st.turns}T`,
-                          desc: meta?.desc ?? 'Active elemental condition.',
-                          effectText: meta?.effectText,
-                        });
-                      }}
-                      aria-label={meta?.label ?? st.label}
-                      className="relative w-6 h-6 rounded-full border-2 bg-[#0B0E14]/95 flex items-center justify-center shadow hover:scale-110 transition-transform"
-                      style={{ borderColor: st.color, color: st.color }}
-                    >
-                      <ElementalStatusLogo statusId={st.id} size={13} />
-                      <span
-                        className="absolute -bottom-1 -right-1 min-w-[13px] h-[13px] px-0.5 rounded-full bg-[#0B0E14] border text-[8px] font-mono-num font-extrabold leading-none flex items-center justify-center"
-                        style={{ borderColor: st.color, color: st.color }}
-                      >
-                        {st.turns}
-                      </span>
-                    </button>
-                  );
-                })}
-                {unit.effects.map((ef) => {
+                  return {
+                    key: `st-${st.id}`,
+                    color: st.color,
+                    name: meta?.label ?? st.label,
+                    dur: `${st.turns}T`,
+                    isBuff: false,
+                    onOpen: () =>
+                      setInspectedStatus({
+                        source: 'enemy',
+                        enemyUid: unit.uid,
+                        category: 'Elemental Status',
+                        elemId: st.id,
+                        name: meta?.label ?? st.label,
+                        color: st.color,
+                        durationLabel: `${st.turns}T`,
+                        desc: meta?.desc ?? 'Active elemental condition.',
+                        effectText: meta?.effectText,
+                      }),
+                  };
+                }),
+                ...unit.effects.map((ef) => {
                   const durLabel =
                     ef.remainingSec !== undefined ? `${ef.remainingSec.toFixed(1)}s` : `${ef.turns}T`;
-                  const shortNum =
-                    ef.remainingSec !== undefined ? `${Math.ceil(ef.remainingSec)}` : `${ef.turns}`;
-                  return (
+                  return {
+                    key: `ef-${ef.id}`,
+                    color: ef.color,
+                    name: ef.name,
+                    dur: durLabel,
+                    isBuff: ef.kind === 'buff',
+                    onOpen: () =>
+                      setInspectedStatus({
+                        source: 'enemy',
+                        enemyUid: unit.uid,
+                        category: ef.kind === 'buff' ? 'Buff' : 'Debuff',
+                        effectId: ef.id,
+                        name: ef.name,
+                        color: ef.color,
+                        durationLabel: durLabel,
+                        desc: ef.desc || 'Active combat effect.',
+                      }),
+                  };
+                }),
+              ];
+              const MAX_PIPS = 5;
+              const visible = allPips.slice(0, MAX_PIPS);
+              const overflow = allPips.length - visible.length;
+
+              return (
+                <div className="mt-1 flex items-center justify-end gap-1">
+                  {visible.map((pip) => (
                     <button
-                      key={`ef-${ef.id}`}
+                      key={pip.key}
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setInspectedStatus({
-                          source: 'enemy',
-                          enemyUid: unit.uid,
-                          category: ef.kind === 'buff' ? 'Buff' : 'Debuff',
-                          effectId: ef.id,
-                          name: ef.name,
-                          color: ef.color,
-                          durationLabel: durLabel,
-                          desc: ef.desc || 'Active combat effect.',
-                        });
+                        pip.onOpen();
                       }}
-                      aria-label={ef.name}
-                      className="relative w-6 h-6 rounded-full border-2 bg-[#0B0E14]/95 flex items-center justify-center shadow hover:scale-110 transition-transform"
-                      style={{ borderColor: ef.color, color: ef.color }}
+                      title={`${pip.name} (${pip.dur})`}
+                      aria-label={`${pip.name} (${pip.dur})`}
+                      className={`w-2.5 h-2.5 rounded-[2px] border border-[#0B0E14] shadow-xs hover:scale-125 transition-transform shrink-0 ${
+                        pip.isBuff ? 'ring-1 ring-white/50' : ''
+                      }`}
+                      style={{ backgroundColor: pip.color }}
+                    />
+                  ))}
+                  {overflow > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFocusedUid(unit.uid);
+                        setInspectedUid(unit.uid);
+                      }}
+                      title={`View all ${allPips.length} active effects`}
+                      className="px-1 rounded-[2px] bg-[#0B0E14]/90 border border-slate-600/80 text-[8px] font-mono-num font-bold text-slate-200 leading-tight hover:border-amber-300 hover:text-amber-200"
                     >
-                      <CombatEffectLogo effectId={ef.id} color={ef.color} size={13} framed={false} />
-                      <span
-                        className="absolute -bottom-1 -right-1 min-w-[13px] h-[13px] px-0.5 rounded-full bg-[#0B0E14] border text-[8px] font-mono-num font-extrabold leading-none flex items-center justify-center"
-                        style={{ borderColor: ef.color, color: ef.color }}
-                      >
-                        {shortNum}
-                      </span>
+                      +{overflow}
                     </button>
-                  );
-                })}
-              </div>
-            )}
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>
@@ -7486,14 +7673,22 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
               </div>
             </div>
 
-            {/* Enemy Pack Formation: Staggered 2-Row (Max 3 Back Line, Max 2 Front Line) */}
+            {/* Enemy Pack Formation: 1-3 Enemies (Staggered Front/Back Line) */}
             <div className="flex flex-col items-end justify-end gap-0.5 flex-1 min-w-0">
               {backRowEnemies.length > 0 && (
-                <div className="flex items-end justify-center gap-1.5 sm:gap-3 pl-3 sm:pl-8 pr-1 -mb-2 opacity-95">
+                <div
+                  className={`flex items-end justify-center gap-2 sm:gap-3.5 pl-3 sm:pl-8 pr-1 -mb-1 relative ${
+                    backRowEnemies.some((u) => u.isDashing) ? 'z-30' : 'z-0'
+                  }`}
+                >
                   {backRowEnemies.map(renderTurnUnitCard)}
                 </div>
               )}
-              <div className="flex items-end justify-center gap-2 sm:gap-3.5 pr-2 sm:pr-6 relative z-10">
+              <div
+                className={`flex items-end justify-center gap-2 sm:gap-4 pr-2 sm:pr-6 relative ${
+                  frontRowEnemies.some((u) => u.isDashing) ? 'z-30' : 'z-10'
+                }`}
+              >
                 {frontRowEnemies.map(renderTurnUnitCard)}
               </div>
             </div>
